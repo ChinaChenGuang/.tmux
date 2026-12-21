@@ -1,0 +1,45 @@
+# Smug declarative tmux workspace template (https://github.com/ivaaaan/smug)
+#
+# Usage:
+#   1. Copy or symlink this file to ~/.config/smug/rtl-project.yml
+#      (or place it as .smug.yml inside your project root).
+#   2. Start / attach the workspace:   smug start rtl-project
+#   3. Stop the entire workspace:      smug stop rtl-project
+
+session: RTL0_9_TAG4
+attach: true
+root: ~/proj/RTL0_9_TAG4
+
+env:
+  PROJECT_NAME: RTL0_9_TAG4
+
+# Optional lifecycle commands
+# before_start:
+#   - echo "Preparing RTL workspace..."
+# stop:
+#   - echo "Cleaning up..."
+
+windows:
+  - name: editor
+    layout: main-vertical
+    commands:
+      - clear
+      - nvim .
+    panes:
+      - type: vertical
+        commands:
+          - git status
+
+  - name: build
+    root: ~/proj/RTL0_9_TAG4/build
+    layout: even-horizontal
+    commands:
+      - clear
+    panes:
+      - type: horizontal
+        commands:
+          - clear
+
+  - name: logs
+    commands:
+      - clear
