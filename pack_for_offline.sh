@@ -26,6 +26,7 @@ cp copy_wrapper.sh "$STAGING_DIR/dot_tmux/"
 cp paste_wrapper.sh "$STAGING_DIR/dot_tmux/"
 cp status_sys.sh "$STAGING_DIR/dot_tmux/"
 cp session_switcher.sh "$STAGING_DIR/dot_tmux/"
+cp cleanup_idle_sessions.sh "$STAGING_DIR/dot_tmux/"
 
 # Remove .git directories to save space and avoid issues on offline server
 if [ -d "$STAGING_DIR/dot_tmux/plugins" ]; then
